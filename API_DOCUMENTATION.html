@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Supermarket Backend - API Documentation</title>
+<style>
+  @page {
+    margin: 20mm 15mm;
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-size: 9pt;
+      color: #888;
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', -apple-system, Roboto, sans-serif;
+    line-height: 1.6;
+    color: #1a1a2e;
+    padding: 0;
+    font-size: 10.5pt;
+  }
+  .cover-page {
+    text-align: center;
+    padding: 120px 40px 60px;
+    page-break-after: always;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    margin: -20mm -15mm 0;
+    padding: 80px 60px;
+    min-height: 297mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .cover-page h1 {
+    font-size: 36pt;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .cover-page .subtitle {
+    font-size: 18pt;
+    opacity: 0.9;
+    margin-bottom: 40px;
+  }
+  .cover-page .badge {
+    display: inline-block;
+    border: 2px solid rgba(255,255,255,0.5);
+    padding: 10px 30px;
+    border-radius: 30px;
+    font-size: 11pt;
+    margin: 8px;
+  }
+  .cover-page .meta {
+    margin-top: 60px;
+    font-size: 10pt;
+    opacity: 0.7;
+  }
+  .cover-page .meta p { margin: 4px 0; }
+  h1 { font-size: 22pt; color: #0f3460; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 3px solid #0f3460; }
+  h2 { font-size: 16pt; color: #16213e; margin: 25px 0 12px; padding-bottom: 5px; border-bottom: 2px solid #e0e0e0; }
+  h3 { font-size: 13pt; color: #1a1a2e; margin: 20px 0 10px; }
+  h4 { font-size: 11pt; color: #333; margin: 15px 0 8px; }
+  p { margin: 8px 0; }
+  hr { margin: 20px 0; border: none; border-top: 1px solid #ddd; }
+  pre {
+    background: #f4f4f8;
+    border: 1px solid #ddd;
+    border-left: 4px solid #0f3460;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+    font-size: 9pt;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  code {
+    background: #eef;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+    font-size: 9pt;
+  }
+  pre code { background: transparent; padding: 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 9.5pt;
+  }
+  th {
+    background: #0f3460;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+  }
+  tr:nth-child(even) { background: #f8f9fc; }
+  li { margin: 4px 0; padding-left: 8px; }
+  ul, ol { margin: 8px 0 8px 24px; }
+  .toc { page-break-after: always; }
+  .toc h1 { text-align: center; }
+  .toc ul { list-style: none; margin: 20px 0; }
+  .toc > ul > li { font-weight: 600; margin: 8px 0; font-size: 11pt; }
+  .toc ul ul li { font-weight: normal; margin: 3px 0 3px 20px; font-size: 10pt; }
+  .toc a { color: #0f3460; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .endpoint {
+    background: #f0f4ff;
+    border-left: 4px solid #0f3460;
+    padding: 4px 12px;
+    margin: 10px 0;
+    display: inline-block;
+    font-family: monospace;
+    font-weight: bold;
+  }
+  .method-get { color: #2e7d32; }
+  .method-post { color: #1565c0; }
+  .method-put { color: #e65100; }
+  .method-delete { color: #c62828; }
+  strong { color: #0f3460; }
+  .section-endpoint { margin: 20px 0; padding: 0 0 20px; border-bottom: 1px dashed #ccc; }
+  .note-box {
+    background: #fff8e1;
+    border-left: 4px solid #f9a825;
+    padding: 10px 16px;
+    margin: 12px 0;
+    font-size: 9.5pt;
+  }
+</style>
+</head>
+<body>
+  <div class="cover-page">
+    <h1>Supermarket Backend</h1>
+    <div class="subtitle">API Documentation</div>
+    <div>
+      <span class="badge">Version 1.0.0</span>
+      <span class="badge">REST API</span>
+      <span class="badge">Node.js + Express</span>
+    </div>
+    <div class="meta">
+      <p>Generation Date: June 23, 2026</p>
+      <p>Technology: Node.js / Express / SQLite3</p>
+      <p>Architecture: Layered (Routes → Controllers → Services → Repositories)</p>
+    </div>
+  </div>
+
+  <div class="toc">
+    <h1>Table of Contents</h1>
+    <ul>
+      <li><a href="#project-overview">1. Project Overview</a></li>
+      <li><a href="#installation">2. Installation</a></li>
+      <li><a href="#authentication">3. Authentication</a></li>
+      <li><a href="#database">4. Database</a></li>
+      <li><a href="#api-endpoints">5. API Endpoints</a></li>
+      <li><a href="#models">6. Models</a></li>
+      <li><a href="#error-handling">7. Error Handling</a></li>
+      <li><a href="#security">8. Security</a></li>
+      <li><a href="#project-flow">9. Project Flow</a></li>
+      <li><a href="#api-flow-diagrams">10. API Flow Diagrams</a></li>
+      <li><a href="#conclusion">11. Conclusion</a></li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <h1 id="supermarket-backend">Supermarket Backend</h1>
+<h2 id="api-documentation">API Documentation</h2>
+<p><strong>Version:</strong> 1.0.0</p>
+<p><strong>Generation Date:</strong> June 23, 2026</p>
+<hr>
+<h1 id="table-of-contents">Table of Contents</h1>
+<li>[Project Overview](#project-overview)</li>
+<p>2. [Installation](#installation)</p>
+<p>3. [Authentication](#authentication)</p>
+<p>4. [Database](#database)</p>
+<p>5. [API Endpoints](#api-endpoints)</p>
+<p>   - [Products](#products)</p>
+<p>   - [Categories](#categories)</p>
+<p>   - [Customers](#customers)</p>
+<p>   - [Invoices](#invoices)</p>
+<p>   - [Debts](#debts)</p>
+<p>   - [Users](#users)</p>
+<p>   - [Dashboard](#dashboard)</p>
+<p>   - [Settings](#settings)</p>
+<p>   - [Health Check](#health-check)</p>
+<p>6. [Models](#models)</p>
+<p>7. [Error Handling](#error-handling)</p>
+<p>8. [Security](#security)</p>
+<p>9. [Project Flow](#project-flow)</p>
+<p>10. [API Flow Diagrams](#api-flow-diagrams)</p>
+<p>11. [Conclusion](#conclusion)</p>
+<hr>
+<h1 id="project-overview">Project Overview</h1>
+<h2 id="purpose">Purpose</h2>
+<p>The Supermarket Backend is a RESTful API designed to manage supermarket operations including inventory management, sales transactions, customer debt tracking, employee management, and sales reporting. It serves as the backend for a desktop POS (Point of Sale) application built with Electron.</p>
+<h2 id="technologies-used">Technologies Used</h2>
+<table>
+<tr><th>Technology</th><th>Purpose</th></tr>
+<tr><td>Node.js v22</td><td>JavaScript runtime</td></tr>
+<tr><td>Express 4.18</td><td>Web framework & routing</td></tr>
+<tr><td>better-sqlite3 11</td><td>SQLite3 database engine</td></tr>
+<tr><td>CORS 2.8</td><td>Cross-Origin Resource Sharing</td></tr>
+</table>
+<h2 id="architecture-overview">Architecture Overview</h2>
+<p>The application follows a <strong>Layered Architecture</strong> with clear separation of concerns:</p>
+<pre><code class="language-">Routes → Controllers → Services → Repositories → Database</code></pre>
+<li>**Routes** — Define URL endpoints and HTTP methods, delegating to controllers.</li>
+<li>**Controllers** — Handle HTTP request/response, parse input, validate required fields.</li>
+<li>**Services** — Implement business logic, orchestrate multiple repositories.</li>
+<li>**Repositories** — Abstract database access, execute SQL queries.</li>
+<li>**Database** — SQLite3 file-based database with migration support.</li>
+<p>Dependency Injection is used throughout: dependencies are instantiated in <code>app.js</code> and passed down the chain.</p>
+<h2 id="folder-structure">Folder Structure</h2>
+<pre><code class="language-">backend/
+├── app.js                          # Application factory (DI container)
+├── server.js                       # Entry point, starts HTTP server
+├── package.json                    # Dependencies and metadata
+├── controllers/                    # Request/response handlers
+│   ├── ProductController.js
+│   ├── CategoryController.js
+│   ├── CustomerController.js
+│   ├── InvoiceController.js
+│   ├── DebtController.js
+│   ├── UserController.js
+│   ├── DashboardController.js
+│   └── SettingsController.js
+├── services/                       # Business logic layer
+│   ├── ProductService.js
+│   ├── CategoryService.js
+│   ├── CustomerService.js
+│   ├── InvoiceService.js
+│   ├── DebtService.js
+│   ├── UserService.js
+│   ├── DashboardService.js
+│   └── SettingsService.js
+├── repositories/                   # Data access layer
+│   ├── BaseRepository.js           # Generic CRUD repository
+│   ├── ProductRepository.js
+│   ├── CategoryRepository.js
+│   ├── CustomerRepository.js
+│   ├── InvoiceRepository.js
+│   ├── DebtInvoiceRepository.js
+│   ├── UserRepository.js
+│   └── SettingsRepository.js
+├── routes/                         # Express route definitions
+│   ├── productRoutes.js
+│   ├── categoryRoutes.js
+│   ├── customerRoutes.js
+│   ├── invoiceRoutes.js
+│   ├── debtRoutes.js
+│   ├── userRoutes.js
+│   ├── dashboardRoutes.js
+│   └── settingsRoutes.js
+├── database/                       # Database management
+│   ├── database.js                 # DatabaseManager class
+│   ├── migrations/
+│   │   └── 001_initial.js          # Schema migration
+│   └── seeds/
+│       └── 001_seed.js             # Initial data seeding</code></pre>
+<hr>
+<h1 id="installation">Installation</h1>
+<h2 id="prerequisites">Prerequisites</h2>
+<li>Node.js >= 18</li>
+<li>npm (included with Node.js)</li>
+<h2 id="installation-steps">Installation Steps</h2>
+<pre><code class="language-bash"># Clone the repository
+git clone &lt;repository-url&gt;
+cd backend
+
+# Install dependencies
+npm install</code></pre>
+<h2 id="environment-variables">Environment Variables</h2>
+<p>The application uses the following environment variables (all optional):</p>
+<table>
+<tr><th>Variable</th><th>Default</th><th>Description</th></tr>
+<tr><td>`PORT`</td><td>`3001`</td><td>HTTP server port</td></tr>
+<tr><td>`USER_DATA_PATH`</td><td>`~/.supermarket-data`</td><td>Directory for SQLite database file</td></tr>
+</table>
+<h2 id="running-in-development">Running in Development</h2>
+<pre><code class="language-bash">npm start
+# or
+node server.js</code></pre>
+<p>The server starts on <code>http://localhost:3001</code> (or the port specified in <code>PORT</code>).</p>
+<h2 id="running-in-production">Running in Production</h2>
+<pre><code class="language-bash">NODE_ENV=production PORT=8080 node server.js</code></pre>
+<p>The database file is stored at <code>$USER_DATA_PATH/supermarket.db</code> (default: <code>~/.supermarket-data/supermarket.db</code>). On first run, migrations and seed data are automatically applied.</p>
+<hr>
+<h1 id="authentication">Authentication</h1>
+<h2 id="authentication-method">Authentication Method</h2>
+<p>The API uses <strong>plain-text password authentication</strong> (no JWT, no sessions). Each request is authenticated by sending <code>username</code> and <code>password</code> in the request body to the login endpoint. The server validates credentials against the <code>users</code> table.</p>
+<p>> <strong>Security Note:</strong> In this version, passwords are stored and compared in plain text. The application is designed for local/offline use within a trusted network.</p>
+<h2 id="required-headers">Required Headers</h2>
+<table>
+<tr><th>Header</th><th>Value</th><th>Required for</th></tr>
+<tr><td>`Content-Type`</td><td>`application/json`</td><td>All POST/PUT requests</td></tr>
+</table>
+<h2 id="token-expiration">Token Expiration</h2>
+<p>There are <strong>no tokens</strong> issued. Authentication is stateless per-request. The frontend is expected to store the authenticated user object and include credentials with each request.</p>
+<h2 id="protected-routes">Protected Routes</h2>
+<p>All routes under <code>/api/*</code> are considered protected. The application does not implement middleware-level authorization — access control is delegated to the frontend. The user's <code>role</code> field (<code>manager</code> or <code>employee</code>) is returned on login for frontend UI decisions.</p>
+<h2 id="authorization-flow">Authorization Flow</h2>
+<pre><code class="language-">1. Frontend sends POST /api/users/login with { username, password }
+2. Server validates credentials against the users table
+3. On success, returns the full user object including role
+4. Frontend stores the user object and uses role for UI permissions
+5. For subsequent API calls, the frontend sends credentials as needed</code></pre>
+<hr>
+<h1 id="database">Database</h1>
+<h2 id="database-type">Database Type</h2>
+<p><strong>SQLite3</strong> via `better-sqlite3` — a file-based, zero-configuration relational database.</p>
+<h2 id="main-tables">Main Tables</h2>
+<table>
+<tr><th>Table</th><th>Description</th></tr>
+<tr><td>`users`</td><td>System users (employees, managers)</td></tr>
+<tr><td>`categories`</td><td>Product categories</td></tr>
+<tr><td>`products`</td><td>Inventory products with pricing and stock</td></tr>
+<tr><td>`customers`</td><td>Customers with debt tracking</td></tr>
+<tr><td>`invoices`</td><td>Sales invoices</td></tr>
+<tr><td>`invoice_items`</td><td>Line items belonging to invoices</td></tr>
+<tr><td>`debt_invoices`</td><td>Debt/credit invoices for customer financing</td></tr>
+<tr><td>`settings`</td><td>Key-value store for application settings</td></tr>
+<tr><td>`_migrations`</td><td>Migration tracking table (internal)</td></tr>
+</table>
+<h2 id="entity-relationships">Entity Relationships</h2>
+<pre><code class="language-">users (id) ──&lt; invoices (employee)           [employee name, not FK]
+users (id) ──&lt; debt_invoices (employee)       [employee name, not FK]
+
+categories (name) ──&lt; products (category)     [category name, not FK]
+
+products (id) ──&lt; invoice_items (productId)   [foreign key, nullable]
+
+invoices (id) ──&lt; invoice_items (invoiceId)   [foreign key, CASCADE delete]
+
+customers (id) ──&lt; debt_invoices (customerId) [foreign key, nullable]</code></pre>
+<hr>
+<h1 id="api-endpoints">API Endpoints</h1>
+<hr>
+<h2 id="products">Products</h2>
+<p>Base URL: <code>/api/products</code></p>
+<h3 id="get-apiproducts">GET /api/products</h3>
+<p>Retrieve all products or search by name/barcode.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>Query Parameters:</strong></p>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>`search`</td><td>String</td><td>No</td><td>Search term for product name or barcode</td></tr>
+</table>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">[
+  {
+    "id": 1,
+    "name": "حليب كامل الدسم",
+    "barcode": "6250123456789",
+    "category": "الألبان",
+    "sellPrice": 250,
+    "buyPrice": 180,
+    "stock": 150,
+    "status": "active",
+    "image": "",
+    "created_at": "2026-06-23 12:00:00",
+    "updated_at": "2026-06-23 12:00:00"
+  }
+]</code></pre>
+<p><strong>Example Request:</strong></p>
+<pre><code class="language-">GET /api/products?search=حليب</code></pre>
+<p><strong>Error Response:</strong> N/A</p>
+<hr>
+<h3 id="get-apiproductsid">GET /api/products/:id</h3>
+<p>Retrieve a single product by ID.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>URL Parameters:</strong></p>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>`id`</td><td>Number</td><td>Yes</td><td>Product ID</td></tr>
+</table>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">{
+  "id": 1,
+  "name": "حليب كامل الدسم",
+  "barcode": "6250123456789",
+  "category": "الألبان",
+  "sellPrice": 250,
+  "buyPrice": 180,
+  "stock": 150,
+  "status": "active",
+  "image": "",
+  "created_at": "2026-06-23 12:00:00",
+  "updated_at": "2026-06-23 12:00:00"
+}</code></pre>
+<p><strong>Error Response:</strong> `404 Not Found`</p>
+<pre><code class="language-json">{
+  "error": "المنتج غير موجود"
+}</code></pre>
+<p><strong>Example Request:</strong></p>
+<pre><code class="language-">GET /api/products/1</code></pre>
+<hr>
+<h3 id="post-apiproducts">POST /api/products</h3>
+<p>Create a new product.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>Request Body:</strong></p>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr>
+<tr><td>`name`</td><td>String</td><td>Yes</td><td>—</td><td>Product name</td></tr>
+<tr><td>`barcode`</td><td>String</td><td>Yes</td><td>—</td><td>Unique barcode</td></tr>
+<tr><td>`category`</td><td>String</td><td>Yes</td><td>—</td><td>Category name</td></tr>
+<tr><td>`sellPrice`</td><td>Number</td><td>Yes</td><td>—</td><td>Selling price</td></tr>
+<tr><td>`buyPrice`</td><td>Number</td><td>No</td><td>`0`</td><td>Purchase price</td></tr>
+<tr><td>`stock`</td><td>Number</td><td>No</td><td>`0`</td><td>Current stock</td></tr>
+<tr><td>`status`</td><td>String</td><td>No</td><td>`"active"`</td><td>Product status</td></tr>
+<tr><td>`image`</td><td>String</td><td>No</td><td>`""`</td><td>Image URL or path</td></tr>
+</table>
+<p><strong>Validation Rules:</strong></p>
+<li>`name`, `barcode`, `category`, `sellPrice` are required</li>
+<li>If the category does not exist, it is automatically created</li>
+<p><strong>Success Response:</strong> `201 Created`</p>
+<pre><code class="language-json">{
+  "id": 21,
+  "name": "زيت زيتون 2ل",
+  "barcode": "6250123456987",
+  "category": "الزيوت",
+  "sellPrice": 2400,
+  "buyPrice": 1900,
+  "stock": 50,
+  "status": "active",
+  "image": ""
+}</code></pre>
+<p><strong>Error Response:</strong> `400 Bad Request`</p>
+<pre><code class="language-json">{
+  "error": "بيانات المنتج غير مكتملة"
+}</code></pre>
+<p><strong>Example Request:</strong></p>
+<pre><code class="language-json">{
+  "name": "زيت زيتون 2ل",
+  "barcode": "6250123456987",
+  "category": "الزيوت",
+  "sellPrice": 2400,
+  "buyPrice": 1900,
+  "stock": 50
+}</code></pre>
+<hr>
+<h3 id="put-apiproductsid">PUT /api/products/:id</h3>
+<p>Update an existing product.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>URL Parameters:</strong></p>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>`id`</td><td>Number</td><td>Yes</td><td>Product ID</td></tr>
+</table>
+<p><strong>Request Body:</strong> (partial update supported)</p>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>`name`</td><td>String</td><td>No</td><td>Product name</td></tr>
+<tr><td>`barcode`</td><td>String</td><td>No</td><td>Unique barcode</td></tr>
+<tr><td>`category`</td><td>String</td><td>No</td><td>Category name</td></tr>
+<tr><td>`sellPrice`</td><td>Number</td><td>No</td><td>Selling price</td></tr>
+<tr><td>`buyPrice`</td><td>Number</td><td>No</td><td>Purchase price</td></tr>
+<tr><td>`stock`</td><td>Number</td><td>No</td><td>Current stock</td></tr>
+<tr><td>`status`</td><td>String</td><td>No</td><td>Product status</td></tr>
+<tr><td>`image`</td><td>String</td><td>No</td><td>Image URL or path</td></tr>
+</table>
+<p><strong>Notes:</strong> If a new category name is provided that doesn't exist, it is auto-created. The `updated_at` timestamp is automatically set to the current time.</p>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">{
+  "id": 1,
+  "name": "حليب كامل الدسم",
+  "barcode": "6250123456789",
+  "category": "الألبان",
+  "sellPrice": 260,
+  "buyPrice": 185,
+  "stock": 140,
+  "status": "active",
+  "image": "",
+  "created_at": "2026-06-23 12:00:00",
+  "updated_at": "2026-06-23 12:00:05"
+}</code></pre>
+<p><strong>Error Response:</strong> `404 Not Found`</p>
+<pre><code class="language-json">{
+  "error": "المنتج غير موجود"
+}</code></pre>
+<hr>
+<h3 id="delete-apiproductsid">DELETE /api/products/:id</h3>
+<p>Delete a product.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>URL Parameters:</strong></p>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>`id`</td><td>Number</td><td>Yes</td><td>Product ID</td></tr>
+</table>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">{
+  "message": "تم حذف المنتج"
+}</code></pre>
+<p><strong>Error Response:</strong> N/A (always returns 200)</p>
+<hr>
+<h2 id="categories">Categories</h2>
+<p>Base URL: <code>/api/categories</code></p>
+<h3 id="get-apicategories">GET /api/categories</h3>
+<p>Retrieve all categories with product counts.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">[
+  {
+    "id": 1,
+    "name": "المواد الغذائية",
+    "created_at": "2026-06-23 12:00:00",
+    "productCount": 7
+  },
+  {
+    "id": 2,
+    "name": "المشروبات",
+    "created_at": "2026-06-23 12:00:00",
+    "productCount": 4
+  }
+]</code></pre>
+<p><strong>Notes:</strong> The `productCount` field is dynamically computed by counting products belonging to each category.</p>
+<hr>
+<h2 id="customers">Customers</h2>
+<p>Base URL: <code>/api/customers</code></p>
+<h3 id="get-apicustomers">GET /api/customers</h3>
+<p>Retrieve all customers or search by name/phone.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>Query Parameters:</strong></p>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>`search`</td><td>String</td><td>No</td><td>Search term for customer name or phone</td></tr>
+</table>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">[
+  {
+    "id": 1,
+    "name": "محمد علي",
+    "phone": "0555 12 34 56",
+    "totalDebt": 4500,
+    "invoicesCount": 5,
+    "lastActivity": "2026-06-20",
+    "created_at": "2026-06-23 12:00:00"
+  }
+]</code></pre>
+<hr>
+<h3 id="get-apicustomersid">GET /api/customers/:id</h3>
+<p>Retrieve a single customer by ID.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>URL Parameters:</strong></p>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>`id`</td><td>Number</td><td>Yes</td><td>Customer ID</td></tr>
+</table>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">{
+  "id": 1,
+  "name": "محمد علي",
+  "phone": "0555 12 34 56",
+  "totalDebt": 4500,
+  "invoicesCount": 5,
+  "lastActivity": "2026-06-20",
+  "created_at": "2026-06-23 12:00:00"
+}</code></pre>
+<p><strong>Error Response:</strong> `404 Not Found`</p>
+<pre><code class="language-json">{
+  "error": "العميل غير موجود"
+}</code></pre>
+<hr>
+<h3 id="get-apicustomersidinvoices">GET /api/customers/:id/invoices</h3>
+<p>Retrieve all debt invoices for a specific customer.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>URL Parameters:</strong></p>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>`id`</td><td>Number</td><td>Yes</td><td>Customer ID</td></tr>
+</table>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">[
+  {
+    "id": 1,
+    "invoiceNumber": "DEBT-001",
+    "date": "2026-06-20",
+    "time": "14:30:00",
+    "employee": "أحمد المدير",
+    "customer": "محمد علي",
+    "customerId": 1,
+    "total": 4500,
+    "paid": 0,
+    "remaining": 4500,
+    "status": "unpaid",
+    "created_at": "2026-06-20 14:30:00"
+  }
+]</code></pre>
+<hr>
+<h3 id="post-apicustomers">POST /api/customers</h3>
+<p>Create a new customer.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>Request Body:</strong></p>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr>
+<tr><td>`name`</td><td>String</td><td>Yes</td><td>—</td><td>Customer name</td></tr>
+<tr><td>`phone`</td><td>String</td><td>No</td><td>`""`</td><td>Phone number</td></tr>
+</table>
+<p><strong>Validation Rules:</strong></p>
+<li>`name` is required</li>
+<p><strong>Success Response:</strong> `201 Created`</p>
+<pre><code class="language-json">{
+  "id": 6,
+  "name": "سارة أحمد",
+  "phone": "0555 67 89 01",
+  "totalDebt": 0,
+  "invoicesCount": 0,
+  "lastActivity": "2026-06-23"
+}</code></pre>
+<p><strong>Error Response:</strong> `400 Bad Request`</p>
+<pre><code class="language-json">{
+  "error": "اسم العميل مطلوب"
+}</code></pre>
+<hr>
+<h3 id="put-apicustomersid">PUT /api/customers/:id</h3>
+<p>Update an existing customer.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>URL Parameters:</strong></p>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>`id`</td><td>Number</td><td>Yes</td><td>Customer ID</td></tr>
+</table>
+<p><strong>Request Body:</strong> (partial update supported)</p>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>`name`</td><td>String</td><td>No</td><td>Customer name</td></tr>
+<tr><td>`phone`</td><td>String</td><td>No</td><td>Phone number</td></tr>
+</table>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">{
+  "id": 1,
+  "name": "محمد علي",
+  "phone": "0555 12 34 56",
+  "totalDebt": 4500,
+  "invoicesCount": 5,
+  "lastActivity": "2026-06-20",
+  "created_at": "2026-06-23 12:00:00"
+}</code></pre>
+<p><strong>Error Response:</strong> `404 Not Found`</p>
+<pre><code class="language-json">{
+  "error": "العميل غير موجود"
+}</code></pre>
+<hr>
+<h2 id="invoices">Invoices</h2>
+<p>Base URL: <code>/api/invoices</code></p>
+<h3 id="get-apiinvoices">GET /api/invoices</h3>
+<p>Retrieve all invoices.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">[
+  {
+    "id": 1,
+    "invoiceNumber": "INV-001",
+    "date": "2026-06-23",
+    "time": "14:30:00",
+    "employee": "خالد الموظف",
+    "items": 3,
+    "total": 850.50,
+    "discount": 0,
+    "tax": 0,
+    "paymentType": "cash",
+    "created_at": "2026-06-23 14:30:00"
+  }
+]</code></pre>
+<hr>
+<h3 id="post-apiinvoices">POST /api/invoices</h3>
+<p>Create a new invoice with line items.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>Request Body:</strong></p>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr>
+<tr><td>`invoiceNumber`</td><td>String</td><td>Yes</td><td>—</td><td>Unique invoice number</td></tr>
+<tr><td>`date`</td><td>String</td><td>Yes</td><td>—</td><td>Invoice date (YYYY-MM-DD)</td></tr>
+<tr><td>`time`</td><td>String</td><td>No</td><td>—</td><td>Invoice time (HH:MM:SS)</td></tr>
+<tr><td>`employee`</td><td>String</td><td>Yes</td><td>—</td><td>Employee name</td></tr>
+<tr><td>`items`</td><td>Array</td><td>No</td><td>`[]`</td><td>Array of line items</td></tr>
+<tr><td>`total`</td><td>Number</td><td>Yes</td><td>—</td><td>Invoice total</td></tr>
+<tr><td>`discount`</td><td>Number</td><td>No</td><td>`0`</td><td>Discount amount</td></tr>
+<tr><td>`tax`</td><td>Number</td><td>No</td><td>`0`</td><td>Tax amount</td></tr>
+<tr><td>`paymentType`</td><td>String</td><td>No</td><td>`"cash"`</td><td>Payment method</td></tr>
+</table>
+<p><strong>Items Array Structure:</strong></p>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>`productId`</td><td>Number</td><td>No</td><td>Product ID (nullable)</td></tr>
+<tr><td>`productName`</td><td>String</td><td>No</td><td>Product name at sale time</td></tr>
+<tr><td>`quantity`</td><td>Number</td><td>Yes</td><td>Quantity sold</td></tr>
+<tr><td>`price`</td><td>Number</td><td>Yes</td><td>Unit price</td></tr>
+</table>
+<p><strong>Business Logic:</strong></p>
+<li>Each item with a `productId` will decrement the product's stock by the item's quantity</li>
+<li>The `items` field on the invoice stores the count of line items</li>
+<p><strong>Validation Rules:</strong></p>
+<li>`invoiceNumber`, `date`, `employee`, and `total` are required</li>
+<p><strong>Success Response:</strong> `201 Created`</p>
+<pre><code class="language-json">{
+  "id": 1,
+  "invoiceNumber": "INV-001",
+  "date": "2026-06-23",
+  "time": "15:00:00",
+  "employee": "خالد الموظف",
+  "items": [
+    {
+      "productId": 1,
+      "productName": "حليب كامل الدسم",
+      "quantity": 2,
+      "price": 250
+    }
+  ],
+  "total": 500,
+  "discount": 0,
+  "tax": 0,
+  "paymentType": "cash"
+}</code></pre>
+<p><strong>Error Response:</strong> `400 Bad Request`</p>
+<pre><code class="language-json">{
+  "error": "بيانات الفاتورة غير مكتملة"
+}</code></pre>
+<hr>
+<h2 id="debts">Debts</h2>
+<p>Base URL: <code>/api/debts</code></p>
+<h3 id="get-apidebts">GET /api/debts</h3>
+<p>Retrieve all debt invoices.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">[
+  {
+    "id": 1,
+    "invoiceNumber": "DEBT-001",
+    "date": "2026-06-20",
+    "time": "14:30:00",
+    "employee": "أحمد المدير",
+    "customer": "محمد علي",
+    "customerId": 1,
+    "total": 4500,
+    "paid": 1000,
+    "remaining": 3500,
+    "status": "partial",
+    "created_at": "2026-06-20 14:30:00"
+  }
+]</code></pre>
+<hr>
+<h3 id="post-apidebts">POST /api/debts</h3>
+<p>Create a new debt invoice.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>Request Body:</strong></p>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr>
+<tr><td>`invoiceNumber`</td><td>String</td><td>Yes</td><td>—</td><td>Unique invoice number</td></tr>
+<tr><td>`date`</td><td>String</td><td>Yes</td><td>—</td><td>Debt invoice date</td></tr>
+<tr><td>`time`</td><td>String</td><td>No</td><td>—</td><td>Debt invoice time</td></tr>
+<tr><td>`employee`</td><td>String</td><td>Yes</td><td>—</td><td>Employee name</td></tr>
+<tr><td>`customer`</td><td>String</td><td>Yes</td><td>—</td><td>Customer name</td></tr>
+<tr><td>`customerId`</td><td>Number</td><td>No</td><td>`null`</td><td>Customer ID (optional FK)</td></tr>
+<tr><td>`total`</td><td>Number</td><td>Yes</td><td>—</td><td>Total debt amount</td></tr>
+<tr><td>`paid`</td><td>Number</td><td>No</td><td>`0`</td><td>Amount already paid</td></tr>
+<tr><td>`remaining`</td><td>Number</td><td>No</td><td>`total`</td><td>Remaining amount</td></tr>
+<tr><td>`status`</td><td>String</td><td>No</td><td>`"unpaid"`</td><td>Debt status</td></tr>
+</table>
+<p><strong>Business Logic:</strong></p>
+<li>If `customerId` is provided, the customer's `totalDebt` and `invoicesCount` are updated</li>
+<p><strong>Validation Rules:</strong></p>
+<li>`invoiceNumber`, `date`, `employee`, `customer`, and `total` are required</li>
+<p><strong>Success Response:</strong> `201 Created`</p>
+<pre><code class="language-json">{
+  "id": 2,
+  "invoiceNumber": "DEBT-002",
+  "date": "2026-06-23",
+  "time": "15:00:00",
+  "employee": "أحمد المدير",
+  "customer": "فاطمة حسن",
+  "customerId": 3,
+  "total": 2500,
+  "paid": 0,
+  "remaining": 2500,
+  "status": "unpaid"
+}</code></pre>
+<p><strong>Error Response:</strong> `400 Bad Request`</p>
+<pre><code class="language-json">{
+  "error": "بيانات الدين غير مكتملة"
+}</code></pre>
+<hr>
+<h3 id="put-apidebtsidpay">PUT /api/debts/:id/pay</h3>
+<p>Record a payment against a debt invoice.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>URL Parameters:</strong></p>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>`id`</td><td>Number</td><td>Yes</td><td>Debt ID</td></tr>
+</table>
+<p><strong>Request Body:</strong></p>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>`amount`</td><td>Number</td><td>Yes</td><td>Payment amount</td></tr>
+</table>
+<p><strong>Business Logic:</strong></p>
+<li>Adds `amount` to the existing `paid` value</li>
+<li>Recalculates `remaining` as `total - newPaid`</li>
+<li>If `remaining <= 0`, status changes to `"paid"`; otherwise `"partial"`</li>
+<li>If `customerId` exists, the customer's `totalDebt` is recalculated</li>
+<p><strong>Validation Rules:</strong></p>
+<li>`amount` must be greater than 0</li>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">{
+  "id": 1,
+  "invoiceNumber": "DEBT-001",
+  "date": "2026-06-20",
+  "time": "14:30:00",
+  "employee": "أحمد المدير",
+  "customer": "محمد علي",
+  "customerId": 1,
+  "total": 4500,
+  "paid": 1000,
+  "remaining": 3500,
+  "status": "partial",
+  "created_at": "2026-06-20 14:30:00"
+}</code></pre>
+<p><strong>Error Response:</strong> `400 Bad Request`</p>
+<pre><code class="language-json">{
+  "error": "مبلغ السداد غير صحيح"
+}</code></pre>
+<p><strong>Error Response:</strong> `404 Not Found`</p>
+<pre><code class="language-json">{
+  "error": "فاتورة الدين غير موجودة"
+}</code></pre>
+<hr>
+<h2 id="users">Users</h2>
+<p>Base URL: <code>/api/users</code></p>
+<h3 id="get-apiusers">GET /api/users</h3>
+<p>Retrieve all users.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">[
+  {
+    "id": 1,
+    "name": "أحمد المدير",
+    "username": "admin",
+    "password": "admin123",
+    "phone": "",
+    "role": "manager",
+    "status": "active",
+    "salesCount": 0,
+    "created_at": "2026-06-23 12:00:00"
+  }
+]</code></pre>
+<p>> <strong>Note:</strong> Passwords are returned in plain text. This is a design limitation for local usage.</p>
+<hr>
+<h3 id="post-apiuserslogin">POST /api/users/login</h3>
+<p>Authenticate a user by username and password.</p>
+<p><strong>Authentication:</strong> Not required (this is the login endpoint)</p>
+<p><strong>Request Body:</strong></p>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>`username`</td><td>String</td><td>Yes</td><td>Username</td></tr>
+<tr><td>`password`</td><td>String</td><td>Yes</td><td>Password</td></tr>
+</table>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">{
+  "id": 1,
+  "name": "أحمد المدير",
+  "username": "admin",
+  "password": "admin123",
+  "phone": "",
+  "role": "manager",
+  "status": "active",
+  "salesCount": 0,
+  "created_at": "2026-06-23 12:00:00"
+}</code></pre>
+<p><strong>Error Response:</strong> `400 Bad Request`</p>
+<pre><code class="language-json">{
+  "error": "اسم المستخدم وكلمة المرور مطلوبان"
+}</code></pre>
+<p><strong>Error Response:</strong> `401 Unauthorized`</p>
+<pre><code class="language-json">{
+  "error": "بيانات الدخول غير صحيحة"
+}</code></pre>
+<p><strong>Example Request:</strong></p>
+<pre><code class="language-json">{
+  "username": "admin",
+  "password": "admin123"
+}</code></pre>
+<hr>
+<h3 id="post-apiusers">POST /api/users</h3>
+<p>Create a new user.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>Request Body:</strong></p>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr>
+<tr><td>`name`</td><td>String</td><td>Yes</td><td>—</td><td>Full name</td></tr>
+<tr><td>`username`</td><td>String</td><td>Yes</td><td>—</td><td>Unique username</td></tr>
+<tr><td>`password`</td><td>String</td><td>Yes</td><td>—</td><td>Password</td></tr>
+<tr><td>`phone`</td><td>String</td><td>No</td><td>`""`</td><td>Phone number</td></tr>
+<tr><td>`role`</td><td>String</td><td>No</td><td>`"employee"`</td><td>User role</td></tr>
+<tr><td>`status`</td><td>String</td><td>No</td><td>`"active"`</td><td>Account status</td></tr>
+</table>
+<p><strong>Validation Rules:</strong></p>
+<li>`name`, `username`, `password` are required</li>
+<p><strong>Success Response:</strong> `201 Created`</p>
+<pre><code class="language-json">{
+  "id": 4,
+  "name": "مريم البائع",
+  "username": "maryam",
+  "password": "pass123",
+  "phone": "",
+  "role": "employee",
+  "status": "active",
+  "salesCount": 0
+}</code></pre>
+<p><strong>Error Response:</strong> `400 Bad Request`</p>
+<pre><code class="language-json">{
+  "error": "بيانات الموظف غير مكتملة"
+}</code></pre>
+<hr>
+<h3 id="put-apiusersid">PUT /api/users/:id</h3>
+<p>Update an existing user.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>URL Parameters:</strong></p>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>`id`</td><td>Number</td><td>Yes</td><td>User ID</td></tr>
+</table>
+<p><strong>Request Body:</strong> (partial update supported)</p>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>`name`</td><td>String</td><td>No</td><td>Full name</td></tr>
+<tr><td>`username`</td><td>String</td><td>No</td><td>Username</td></tr>
+<tr><td>`password`</td><td>String</td><td>No</td><td>Password</td></tr>
+<tr><td>`phone`</td><td>String</td><td>No</td><td>Phone number</td></tr>
+<tr><td>`role`</td><td>String</td><td>No</td><td>User role</td></tr>
+<tr><td>`status`</td><td>String</td><td>No</td><td>Account status</td></tr>
+</table>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">{
+  "id": 1,
+  "name": "أحمد المدير",
+  "username": "admin",
+  "password": "admin123",
+  "phone": "0555 00 00 00",
+  "role": "manager",
+  "status": "active",
+  "salesCount": 0,
+  "created_at": "2026-06-23 12:00:00"
+}</code></pre>
+<p><strong>Error Response:</strong> `404 Not Found`</p>
+<pre><code class="language-json">{
+  "error": "المستخدم غير موجود"
+}</code></pre>
+<hr>
+<h3 id="delete-apiusersid">DELETE /api/users/:id</h3>
+<p>Delete a user.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>URL Parameters:</strong></p>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>`id`</td><td>Number</td><td>Yes</td><td>User ID</td></tr>
+</table>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">{
+  "message": "تم حذف المستخدم"
+}</code></pre>
+<hr>
+<h3 id="post-apiuserschange-password">POST /api/users/change-password</h3>
+<p>Change a user's password.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>Request Body:</strong></p>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+<tr><td>`username`</td><td>String</td><td>Yes</td><td>Username</td></tr>
+<tr><td>`newPassword`</td><td>String</td><td>Yes</td><td>New password</td></tr>
+</table>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">{
+  "message": "تم تغيير كلمة المرور"
+}</code></pre>
+<p><strong>Error Response:</strong> `400 Bad Request`</p>
+<pre><code class="language-json">{
+  "error": "بيانات تغيير كلمة المرور غير مكتملة"
+}</code></pre>
+<p><strong>Error Response:</strong> `404 Not Found`</p>
+<pre><code class="language-json">{
+  "error": "المستخدم غير موجود"
+}</code></pre>
+<hr>
+<h2 id="dashboard">Dashboard</h2>
+<p>Base URL: <code>/api/dashboard</code></p>
+<h3 id="get-apidashboard">GET /api/dashboard</h3>
+<p>Retrieve dashboard statistics.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">{
+  "todaySales": 15200,
+  "todayInvoicesCount": 8,
+  "totalInvoices": 245,
+  "totalProfit": 48600,
+  "totalDebt": 25300,
+  "debtCustomers": 5,
+  "totalProducts": 20,
+  "totalEmployees": 3
+}</code></pre>
+<p><strong>Notes:</strong></p>
+<li>`todaySales` — Sum of all invoice totals for today's date</li>
+<li>`totalProfit` — Estimated as `20%` of total sales across all invoices</li>
+<li>`totalDebt` — Sum of all `remaining` balances on unpaid/partial debt invoices</li>
+<hr>
+<h3 id="get-apidashboardlow-stock">GET /api/dashboard/low-stock</h3>
+<p>Retrieve products with low stock.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>Query Parameters:</strong></p>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr>
+<tr><td>`threshold`</td><td>Number</td><td>No</td><td>`10`</td><td>Maximum stock threshold</td></tr>
+</table>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">[
+  {
+    "id": 14,
+    "name": "حفاضات أطفال",
+    "barcode": "6250123456918",
+    "category": "العناية",
+    "sellPrice": 1800,
+    "buyPrice": 1400,
+    "stock": 3,
+    "status": "active",
+    "image": "",
+    "created_at": "2026-06-23 12:00:00",
+    "updated_at": "2026-06-23 12:00:00"
+  }
+]</code></pre>
+<hr>
+<h3 id="get-apidashboardrecent-invoices">GET /api/dashboard/recent-invoices</h3>
+<p>Retrieve the most recent invoices.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>Query Parameters:</strong></p>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr>
+<tr><td>`limit`</td><td>Number</td><td>No</td><td>`5`</td><td>Number of invoices</td></tr>
+</table>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">[
+  {
+    "id": 245,
+    "invoiceNumber": "INV-245",
+    "date": "2026-06-23",
+    "time": "17:45:00",
+    "employee": "سارة البائع",
+    "items": 4,
+    "total": 1200,
+    "discount": 0,
+    "tax": 0,
+    "paymentType": "cash",
+    "created_at": "2026-06-23 17:45:00"
+  }
+]</code></pre>
+<hr>
+<h2 id="settings">Settings</h2>
+<p>Base URL: <code>/api/settings</code></p>
+<h3 id="get-apisettings">GET /api/settings</h3>
+<p>Retrieve all application settings as a key-value object.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">{
+  "storeName": "السوبر ماركت",
+  "storePhone": "021 00 00 00",
+  "storeAddress": "الجزائر العاصمة، الجزائر",
+  "taxRate": "19",
+  "currency": "د.ج",
+  "currencyCode": "DZD",
+  "receiptFooter": "شكراً لتسوقكم معنا",
+  "lowStockAlert": "10",
+  "enableBarcodeSound": "true",
+  "autoPrint": "false",
+  "language": "ar"
+}</code></pre>
+<hr>
+<h3 id="put-apisettings">PUT /api/settings</h3>
+<p>Update one or more settings.</p>
+<p><strong>Authentication:</strong> Not enforced at API level</p>
+<p><strong>Request Body:</strong> (any subset of settings)</p>
+<pre><code class="language-json">{
+  "storeName": "سوبر ماركت السلام",
+  "taxRate": "19",
+  "receiptFooter": "شكراً لزيارتكم"
+}</code></pre>
+<p><strong>Success Response:</strong> `200 OK` — Returns the full settings object after update</p>
+<pre><code class="language-json">{
+  "storeName": "سوبر ماركت السلام",
+  "storePhone": "021 00 00 00",
+  "storeAddress": "الجزائر العاصمة، الجزائر",
+  "taxRate": "19",
+  "currency": "د.ج",
+  "currencyCode": "DZD",
+  "receiptFooter": "شكراً لزيارتكم",
+  "lowStockAlert": "10",
+  "enableBarcodeSound": "true",
+  "autoPrint": "false",
+  "language": "ar"
+}</code></pre>
+<p><strong>Notes:</strong> Uses SQLite `INSERT ... ON CONFLICT DO UPDATE` (upsert) pattern.</p>
+<hr>
+<h2 id="health-check">Health Check</h2>
+<h3 id="get-apihealth">GET /api/health</h3>
+<p>Check if the server is running.</p>
+<p><strong>Authentication:</strong> Not required</p>
+<p><strong>Success Response:</strong> `200 OK`</p>
+<pre><code class="language-json">{
+  "status": "ok",
+  "timestamp": "2026-06-23T17:50:00.000Z"
+}</code></pre>
+<hr>
+<h1 id="models">Models</h1>
+<h2 id="user">User</h2>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr>
+<tr><td>`id`</td><td>Integer</td><td>Auto</td><td>—</td><td>Primary key</td></tr>
+<tr><td>`name`</td><td>String</td><td>Yes</td><td>—</td><td>Full name</td></tr>
+<tr><td>`username`</td><td>String</td><td>Yes</td><td>—</td><td>Unique username</td></tr>
+<tr><td>`password`</td><td>String</td><td>Yes</td><td>—</td><td>Plain text password</td></tr>
+<tr><td>`phone`</td><td>String</td><td>No</td><td>`""`</td><td>Phone number</td></tr>
+<tr><td>`role`</td><td>String</td><td>No</td><td>`"employee"`</td><td>`manager` or `employee`</td></tr>
+<tr><td>`status`</td><td>String</td><td>No</td><td>`"active"`</td><td>`active` or other</td></tr>
+<tr><td>`salesCount`</td><td>Integer</td><td>No</td><td>`0`</td><td>Number of sales</td></tr>
+<tr><td>`created_at`</td><td>Date</td><td>Auto</td><td>`CURRENT_TIMESTAMP`</td><td>Creation timestamp</td></tr>
+</table>
+<p><strong>Relationships:</strong> Referenced by `invoices.employee` and `debt_invoices.employee` (by name string, not foreign key)</p>
+<hr>
+<h2 id="category">Category</h2>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr>
+<tr><td>`id`</td><td>Integer</td><td>Auto</td><td>—</td><td>Primary key</td></tr>
+<tr><td>`name`</td><td>String</td><td>Yes</td><td>—</td><td>Unique name</td></tr>
+<tr><td>`created_at`</td><td>Date</td><td>Auto</td><td>`CURRENT_TIMESTAMP`</td><td>Creation timestamp</td></tr>
+</table>
+<p><strong>Relationships:</strong> Referenced by `products.category` (by name string)</p>
+<hr>
+<h2 id="product">Product</h2>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr>
+<tr><td>`id`</td><td>Integer</td><td>Auto</td><td>—</td><td>Primary key</td></tr>
+<tr><td>`name`</td><td>String</td><td>Yes</td><td>—</td><td>Product name</td></tr>
+<tr><td>`barcode`</td><td>String</td><td>Yes</td><td>—</td><td>Unique barcode</td></tr>
+<tr><td>`category`</td><td>String</td><td>Yes</td><td>—</td><td>Category name</td></tr>
+<tr><td>`sellPrice`</td><td>Real</td><td>Yes</td><td>—</td><td>Selling price</td></tr>
+<tr><td>`buyPrice`</td><td>Real</td><td>No</td><td>`0`</td><td>Purchase price</td></tr>
+<tr><td>`stock`</td><td>Integer</td><td>No</td><td>`0`</td><td>Current stock</td></tr>
+<tr><td>`status`</td><td>String</td><td>No</td><td>`"active"`</td><td>Status</td></tr>
+<tr><td>`image`</td><td>String</td><td>No</td><td>`""`</td><td>Image URL/path</td></tr>
+<tr><td>`created_at`</td><td>Date</td><td>Auto</td><td>`CURRENT_TIMESTAMP`</td><td>Creation timestamp</td></tr>
+<tr><td>`updated_at`</td><td>Date</td><td>Auto</td><td>`CURRENT_TIMESTAMP`</td><td>Last update timestamp</td></tr>
+</table>
+<p><strong>Relationships:</strong> Referenced by `invoice_items.productId` (foreign key)</p>
+<hr>
+<h2 id="customer">Customer</h2>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr>
+<tr><td>`id`</td><td>Integer</td><td>Auto</td><td>—</td><td>Primary key</td></tr>
+<tr><td>`name`</td><td>String</td><td>Yes</td><td>—</td><td>Customer name</td></tr>
+<tr><td>`phone`</td><td>String</td><td>No</td><td>`""`</td><td>Phone number</td></tr>
+<tr><td>`totalDebt`</td><td>Real</td><td>No</td><td>`0`</td><td>Total outstanding</td></tr>
+<tr><td>`invoicesCount`</td><td>Integer</td><td>No</td><td>`0`</td><td>Number of invoices</td></tr>
+<tr><td>`lastActivity`</td><td>String</td><td>No</td><td>—</td><td>Last activity date</td></tr>
+<tr><td>`created_at`</td><td>Date</td><td>Auto</td><td>`CURRENT_TIMESTAMP`</td><td>Creation timestamp</td></tr>
+</table>
+<p><strong>Relationships:</strong></p>
+<li>Referenced by `debt_invoices.customerId` (foreign key)</li>
+<li>Related to invoices via `debt_invoices`</li>
+<hr>
+<h2 id="invoice">Invoice</h2>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr>
+<tr><td>`id`</td><td>Integer</td><td>Auto</td><td>—</td><td>Primary key</td></tr>
+<tr><td>`invoiceNumber`</td><td>String</td><td>Yes</td><td>—</td><td>Unique invoice number</td></tr>
+<tr><td>`date`</td><td>String</td><td>Yes</td><td>—</td><td>Invoice date</td></tr>
+<tr><td>`time`</td><td>String</td><td>No</td><td>—</td><td>Invoice time</td></tr>
+<tr><td>`employee`</td><td>String</td><td>Yes</td><td>—</td><td>Employee name</td></tr>
+<tr><td>`items`</td><td>Integer</td><td>No</td><td>`0`</td><td>Item count</td></tr>
+<tr><td>`total`</td><td>Real</td><td>Yes</td><td>—</td><td>Invoice total</td></tr>
+<tr><td>`discount`</td><td>Real</td><td>No</td><td>`0`</td><td>Discount amount</td></tr>
+<tr><td>`tax`</td><td>Real</td><td>No</td><td>`0`</td><td>Tax amount</td></tr>
+<tr><td>`paymentType`</td><td>String</td><td>No</td><td>`"cash"`</td><td>Payment method</td></tr>
+<tr><td>`created_at`</td><td>Date</td><td>Auto</td><td>`CURRENT_TIMESTAMP`</td><td>Creation timestamp</td></tr>
+</table>
+<p><strong>Relationships:</strong></p>
+<li>Has many `invoice_items` (CASCADE delete)</li>
+<li>Referenced by `invoice_items.invoiceId`</li>
+<hr>
+<h2 id="invoice-item">Invoice Item</h2>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr>
+<tr><td>`id`</td><td>Integer</td><td>Auto</td><td>—</td><td>Primary key</td></tr>
+<tr><td>`invoiceId`</td><td>Integer</td><td>Yes</td><td>—</td><td>FK to invoices.id</td></tr>
+<tr><td>`productId`</td><td>Integer</td><td>No</td><td>—</td><td>FK to products.id (nullable)</td></tr>
+<tr><td>`productName`</td><td>String</td><td>No</td><td>—</td><td>Product name at sale time</td></tr>
+<tr><td>`quantity`</td><td>Integer</td><td>Yes</td><td>—</td><td>Quantity sold</td></tr>
+<tr><td>`price`</td><td>Real</td><td>Yes</td><td>—</td><td>Unit price</td></tr>
+</table>
+<p><strong>Relationships:</strong></p>
+<li>Belongs to `invoices` (via `invoiceId`, CASCADE delete)</li>
+<li>Belongs to `products` (via `productId`, nullable)</li>
+<hr>
+<h2 id="debt-invoice">Debt Invoice</h2>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr>
+<tr><td>`id`</td><td>Integer</td><td>Auto</td><td>—</td><td>Primary key</td></tr>
+<tr><td>`invoiceNumber`</td><td>String</td><td>Yes</td><td>—</td><td>Unique invoice number</td></tr>
+<tr><td>`date`</td><td>String</td><td>Yes</td><td>—</td><td>Invoice date</td></tr>
+<tr><td>`time`</td><td>String</td><td>No</td><td>—</td><td>Invoice time</td></tr>
+<tr><td>`employee`</td><td>String</td><td>Yes</td><td>—</td><td>Employee name</td></tr>
+<tr><td>`customer`</td><td>String</td><td>Yes</td><td>—</td><td>Customer name</td></tr>
+<tr><td>`customerId`</td><td>Integer</td><td>No</td><td>—</td><td>FK to customers.id</td></tr>
+<tr><td>`total`</td><td>Real</td><td>Yes</td><td>—</td><td>Total amount</td></tr>
+<tr><td>`paid`</td><td>Real</td><td>No</td><td>`0`</td><td>Amount paid</td></tr>
+<tr><td>`remaining`</td><td>Real</td><td>No</td><td>—</td><td>Remaining balance</td></tr>
+<tr><td>`status`</td><td>String</td><td>No</td><td>`"unpaid"`</td><td>`unpaid`, `partial`, `paid`</td></tr>
+<tr><td>`created_at`</td><td>Date</td><td>Auto</td><td>`CURRENT_TIMESTAMP`</td><td>Creation timestamp</td></tr>
+</table>
+<p><strong>Relationships:</strong></p>
+<li>Belongs to `customers` (via `customerId`, nullable)</li>
+<li>Related to `users` via `employee` (by name string)</li>
+<hr>
+<h2 id="settings">Settings</h2>
+<table>
+<tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Description</th></tr>
+<tr><td>`key`</td><td>String</td><td>Yes</td><td>—</td><td>Primary key</td></tr>
+<tr><td>`value`</td><td>String</td><td>Yes</td><td>—</td><td>Setting value</td></tr>
+</table>
+<p><strong>Available Settings Keys:</strong></p>
+<table>
+<tr><th>Key</th><th>Example Value</th><th>Description</th></tr>
+<tr><td>`storeName`</td><td>`"السوبر ماركت"`</td><td>Store display name</td></tr>
+<tr><td>`storePhone`</td><td>`"021 00 00 00"`</td><td>Store phone number</td></tr>
+<tr><td>`storeAddress`</td><td>`"الجزائر العاصمة، الجزائر"`</td><td>Store address</td></tr>
+<tr><td>`taxRate`</td><td>`"19"`</td><td>Default tax rate (%)</td></tr>
+<tr><td>`currency`</td><td>`"د.ج"`</td><td>Currency symbol</td></tr>
+<tr><td>`currencyCode`</td><td>`"DZD"`</td><td>Currency ISO code</td></tr>
+<tr><td>`receiptFooter`</td><td>`"شكراً لتسوقكم معنا"`</td><td>Receipt footer message</td></tr>
+<tr><td>`lowStockAlert`</td><td>`"10"`</td><td>Low stock threshold</td></tr>
+<tr><td>`enableBarcodeSound`</td><td>`"true"`</td><td>Barcode scanner sound</td></tr>
+<tr><td>`autoPrint`</td><td>`"false"`</td><td>Auto-print receipt</td></tr>
+<tr><td>`language`</td><td>`"ar"`</td><td>Interface language</td></tr>
+</table>
+<hr>
+<h1 id="error-handling">Error Handling</h1>
+<h2 id="common-error-codes">Common Error Codes</h2>
+<table>
+<tr><th>HTTP Status</th><th>Meaning</th><th>Typical Cause</th></tr>
+<tr><td>`200`</td><td>OK</td><td>Request succeeded</td></tr>
+<tr><td>`201`</td><td>Created</td><td>Resource created successfully</td></tr>
+<tr><td>`400`</td><td>Bad Request</td><td>Missing or invalid request body</td></tr>
+<tr><td>`401`</td><td>Unauthorized</td><td>Invalid credentials</td></tr>
+<tr><td>`404`</td><td>Not Found</td><td>Resource ID does not exist</td></tr>
+<tr><td>`500`</td><td>Internal Server Error</td><td>Unexpected server error</td></tr>
+</table>
+<h2 id="validation-errors">Validation Errors</h2>
+<p>Validation is performed in controllers. When required fields are missing, a <code>400 Bad Request</code> is returned with an Arabic error message:</p>
+<pre><code class="language-json">{
+  "error": "بيانات المنتج غير مكتملة"
+}</code></pre>
+<h2 id="authentication-errors">Authentication Errors</h2>
+<p>When login credentials are invalid:</p>
+<pre><code class="language-json">{
+  "error": "بيانات الدخول غير صحيحة"
+}</code></pre>
+<p>Status: <strong>401 Unauthorized</strong></p>
+<h2 id="authorization-errors">Authorization Errors</h2>
+<p>The API does not implement role-based authorization at the middleware level. Role checking is delegated to the frontend application.</p>
+<h2 id="server-errors">Server Errors</h2>
+<p>Unhandled errors will result in a <code>500 Internal Server Error</code>. The application does not have a centralized error handler — production use should add one.</p>
+<hr>
+<h1 id="security">Security</h1>
+<h2 id="password-hashing">Password Hashing</h2>
+<p><strong>No password hashing is implemented.</strong> Passwords are stored and compared in plain text. This is a known limitation for local/offline usage scenarios.</p>
+<h2 id="authentication-strategy">Authentication Strategy</h2>
+<p>Simple credentials-based authentication (username + password). No tokens, no sessions, no OAuth. Each login request independently validates credentials against the database.</p>
+<h2 id="authorization">Authorization</h2>
+<p>Two roles exist at the data level:</p>
+<li>`manager` — Full access</li>
+<li>`employee` — Limited access (enforced by frontend)</li>
+<p>The API does not enforce role-based access control. Authorization is the responsibility of the consuming frontend application.</p>
+<h2 id="rate-limiting">Rate Limiting</h2>
+<p><strong>No rate limiting</strong> is implemented. This is appropriate for local/offline desktop use.</p>
+<h2 id="input-validation">Input Validation</h2>
+<p>Basic input validation is performed in controllers:</p>
+<li>Required field checks return `400 Bad Request`</li>
+<li>Numeric fields are parsed with `Number()` coercion</li>
+<li>No schema validation library is used (e.g., Joi, Zod)</li>
+<h2 id="security-middleware">Security Middleware</h2>
+<p>The application uses:</p>
+<li>`cors()` — Allows cross-origin requests from any origin</li>
+<li>`express.json()` — Parses JSON request bodies</li>
+<p>No additional security middleware (Helmet, rate limiting, sanitization) is currently implemented.</p>
+<h2 id="cors-configuration">CORS Configuration</h2>
+<p>CORS is enabled with <strong>default settings</strong> (all origins allowed). This enables the Electron frontend to make requests from any origin.</p>
+<hr>
+<h1 id="project-flow">Project Flow</h1>
+<h2 id="request-lifecycle">Request Lifecycle</h2>
+<pre><code class="language-">┌─────────────────────────────────────────────────────────────┐
+│                        Client                               │
+│                    (Electron App)                           │
+└──────────────────┬──────────────────────────────────────────┘
+                   │  HTTP Request
+                   ▼
+┌─────────────────────────────────────────────────────────────┐
+│                      Express Router                         │
+│               (routes/*.js — method + path)                 │
+└──────────────────┬──────────────────────────────────────────┘
+                   │  Delegates to controller method
+                   ▼
+┌─────────────────────────────────────────────────────────────┐
+│                     Controller                              │
+│            (controllers/*.js — validation + response)        │
+│                                                             │
+│   • Parses req.body, req.params, req.query                  │
+│   • Validates required fields                               │
+│   • Calls appropriate service method                        │
+│   • Formats and sends HTTP response                         │
+└──────────────────┬──────────────────────────────────────────┘
+                   │  Business logic
+                   ▼
+┌─────────────────────────────────────────────────────────────┐
+│                      Service                                │
+│               (services/*.js — business logic)               │
+│                                                             │
+│   • Orchestrates multiple repositories as needed            │
+│   • Implements business rules (e.g., stock deduction)       │
+│   • May call multiple repositories in sequence              │
+└──────────────────┬──────────────────────────────────────────┘
+                   │  Data access
+                   ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    Repository                               │
+│           (repositories/*.js — SQL queries)                  │
+│                                                             │
+│   • Executes SQL statements via better-sqlite3              │
+│   • Returns plain JavaScript objects                        │
+└──────────────────┬──────────────────────────────────────────┘
+                   │  SQL queries
+                   ▼
+┌─────────────────────────────────────────────────────────────┐
+│                      Database                               │
+│              (SQLite3 — supermarket.db)                      │
+└─────────────────────────────────────────────────────────────┘
+                   │
+                   ▼
+┌─────────────────────────────────────────────────────────────┐
+│                      Response                               │
+│   Data flows back up the chain as JavaScript objects,       │
+│   ultimately serialized as JSON by Express                  │
+└─────────────────────────────────────────────────────────────┘</code></pre>
+<h2 id="authentication-flow">Authentication Flow</h2>
+<pre><code class="language-">┌──────────┐         ┌────────────────┐         ┌──────────┐
+│  Client  │         │  UserController │         │  Database │
+└────┬─────┘         └───────┬────────┘         └─────┬────┘
+     │                       │                        │
+     │  POST /api/users/login│                        │
+     │  {username, password} │                        │
+     ├──────────────────────►│                        │
+     │                       │                        │
+     │                       │  userRepo              │
+     │                       │  .findByUsername()     │
+     │                       ├──────────────────────►│
+     │                       │                        │
+     │                       │  ◄─────────────────────│
+     │                       │  user or null          │
+     │                       │                        │
+     │                       │  Compare password      │
+     │                       │  (plain text)          │
+     │                       │                        │
+     │  200 OK (user object) │                        │
+     │  ◄────────────────────┤                        │
+     │                       │                        │
+     │  or                   │                        │
+     │                       │                        │
+     │  401 Unauthorized     │                        │
+     │  ◄────────────────────┤                        │</code></pre>
+<hr>
+<h1 id="api-flow-diagrams">API Flow Diagrams</h1>
+<pre><code class="language-">                          ┌──────────────────────────────┐
+                          │          DATABASE             │
+                          │    (SQLite / supermarket.db)  │
+                          └───┬────┬────┬────┬────┬──────┘
+                              │    │    │    │    │
+           ┌──────────────────┼────┼────┼────┼────┼──────────────────┐
+           │     ┌────────┐   │    │    │    │    │   ┌────────┐     │
+           │     │ Users  │◄──┘    │    │    │    └──►│Settings│     │
+           │     └────────┘        │    │    │         └────────┘     │
+           │         │             │    │    │                        │
+           │         │ (by name)   │    │    │                        │
+           │         ▼             ▼    │    │                        │
+           │     ┌────────────────────┐ │    │                        │
+           │     │   Invoices         │ │    │                        │
+           │     └────────┬───────────┘ │    │                        │
+           │              │             │    │                        │
+           │              │ (CASCADE)   │    │                        │
+           │              ▼             │    │                        │
+           │     ┌──────────────────┐   │    │                        │
+           │     │  invoice_items   │   │    │                        │
+           │     └────────┬─────────┘   │    │                        │
+           │              │ (FK)        │    │                        │
+           │              ▼             │    │                        │
+           │     ┌────────────┐         │    │                        │
+           │     │  Products  │◄────────┘    │                        │
+           │     └─────┬──────┘              │                        │
+           │           │ (by name)           │                        │
+           │           ▼                     │                        │
+           │     ┌────────────┐              │                        │
+           │     │ Categories │              │                        │
+           │     └────────────┘              │                        │
+           │                                 │                        │
+           │     ┌───────────────────────────┘                        │
+           │     │                                                    │
+           │     ▼                                                    │
+           │  ┌────────────────────┐                                  │
+           │  │   debt_invoices    │                                  │
+           │  └────────┬───────────┘                                  │
+           │           │                                              │
+           │           │ (FK)                                         │
+           │           ▼                                              │
+           │     ┌────────────┐                                       │
+           │     │  Customers │                                       │
+           │     └────────────┘                                       │
+           └──────────────────────────────────────────────────────────┘</code></pre>
+<hr>
+<h1 id="conclusion">Conclusion</h1>
+<h2 id="notes-for-frontend-developers">Notes for Frontend Developers</h2>
+<h3 id="base-url">Base URL</h3>
+<p>All API endpoints are prefixed with <code>/api</code>. The default server URL is:</p>
+<pre><code class="language-">http://localhost:3001</code></pre>
+<h3 id="content-type">Content Type</h3>
+<p>All requests and responses use <code>Content-Type: application/json</code>. No XML or form encoding is used.</p>
+<h3 id="arabic-language">Arabic Language</h3>
+<p>Most user-facing messages and error responses are in <strong>Arabic</strong>. This includes:</p>
+<li>Validation error messages</li>
+<li>Success messages (e.g., `"تم حذف المنتج"`)</li>
+<li>Seed data</li>
+<h3 id="password-handling">Password Handling</h3>
+<p>Passwords are returned in API responses. Be careful <strong>not to expose user data</strong> in the UI unless necessary. Consider masking the password field in the frontend.</p>
+<h3 id="authentication">Authentication</h3>
+<p>There is no token-based authentication. The login endpoint returns the full user object. The frontend should store this user object and use the <code>role</code> field to conditionally show/hide UI elements:</p>
+<pre><code class="language-javascript">// Example: Checking user role for UI permissions
+if (currentUser.role === 'manager') {
+  // Show admin features
+} else {
+  // Show limited employee features
+}</code></pre>
+<h3 id="invoice-creation">Invoice Creation</h3>
+<p>When creating an invoice with items, the <code>items</code> array should contain objects with <code>productId</code>, <code>productName</code>, <code>quantity</code>, and <code>price</code>. The service automatically decrements stock for products that have a <code>productId</code>.</p>
+<h3 id="debt-payment">Debt Payment</h3>
+<p>To record a payment against a debt, use <code>PUT /api/debts/:id/pay</code> with <code>{ "amount": number }</code>. The system automatically calculates the new <code>remaining</code> balance and updates the debt status.</p>
+<h3 id="settings-update">Settings Update</h3>
+<p>The <code>PUT /api/settings</code> endpoint accepts a JSON object with any subset of settings keys. Only the provided keys are updated; existing keys are preserved.</p>
+<h3 id="error-handling">Error Handling</h3>
+<p>Always check the HTTP status code:</p>
+<li>`4xx` errors have a JSON body with an `error` field describing the issue</li>
+<li>`2xx` success responses contain the requested data</li>
+<li>Network-level errors should also be handled (server not running, etc.)</li>
+<h3 id="data-format">Data Format</h3>
+<li>Dates are in `YYYY-MM-DD` format</li>
+<li>Times are in `HH:MM:SS` format</li>
+<li>Prices are floating-point numbers (stored as REAL in SQLite)</li>
+<li>Timestamps include both date and time: `"2026-06-23 12:00:00"`</li>
+<li>All monetary values are in **Algerian Dinars (DZD)** by default</li>
+<h3 id="barcode-scanning">Barcode Scanning</h3>
+<p>The product search endpoint (<code>GET /api/products?search=...</code>) searches both <code>name</code> and <code>barcode</code> fields, making it suitable for barcode scanner input.</p>
+<h3 id="cors">CORS</h3>
+<p>CORS is fully enabled. No special headers or preflight handling is needed from the frontend.</p>
+<h3 id="health-check">Health Check</h3>
+<p>Use the health check endpoint to verify the server is running before making data requests:</p>
+<pre><code class="language-javascript">fetch('http://localhost:3001/api/health')
+  .then(res =&gt; res.json())
+  .then(data =&gt; console.log(data.status)); // "ok"</code></pre>
+
+  </div>
+</body>
+</html>

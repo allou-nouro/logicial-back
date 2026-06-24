@@ -1,0 +1,600 @@
+{
+  "info": {
+    "name": "Supermarket Backend API",
+    "description": "Complete API collection for the Supermarket Backend. All endpoints are prefixed with http://localhost:3001/api\n\nNote: Authentication is handled via plain-text credentials in request body. No tokens required.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "supermarket-backend"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "GET Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "health"]
+            },
+            "description": "Check if the server is running."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "status": "OK",
+              "code": 200,
+              "header": [
+                { "key": "Content-Type", "value": "application/json" }
+              ],
+              "body": "{\n  \"status\": \"ok\",\n  \"timestamp\": \"2026-06-23T17:50:00.000Z\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "GET All Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "products"]
+            },
+            "description": "Retrieve all products."
+          }
+        },
+        {
+          "name": "GET Search Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/products?search=حليب",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "products"],
+              "query": [
+                { "key": "search", "value": "حليب", "description": "Search by product name or barcode" }
+              ]
+            },
+            "description": "Search products by name or barcode."
+          }
+        },
+        {
+          "name": "GET Product By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/products/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "products", "1"]
+            },
+            "description": "Retrieve a single product by ID."
+          }
+        },
+        {
+          "name": "POST Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"زيت زيتون 2ل\",\n  \"barcode\": \"6250123456987\",\n  \"category\": \"الزيوت\",\n  \"sellPrice\": 2400,\n  \"buyPrice\": 1900,\n  \"stock\": 50,\n  \"status\": \"active\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "products"]
+            },
+            "description": "Create a new product. Required fields: name, barcode, category, sellPrice."
+          }
+        },
+        {
+          "name": "PUT Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sellPrice\": 260,\n  \"stock\": 140\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/products/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "products", "1"]
+            },
+            "description": "Update an existing product. Partial updates supported."
+          }
+        },
+        {
+          "name": "DELETE Product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/products/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "products", "1"]
+            },
+            "description": "Delete a product by ID."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "GET All Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/categories",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "categories"]
+            },
+            "description": "Retrieve all categories with product counts."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "GET All Customers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/customers",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "customers"]
+            },
+            "description": "Retrieve all customers."
+          }
+        },
+        {
+          "name": "GET Search Customers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/customers?search=محمد",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "customers"],
+              "query": [
+                { "key": "search", "value": "محمد", "description": "Search by customer name or phone" }
+              ]
+            },
+            "description": "Search customers by name or phone."
+          }
+        },
+        {
+          "name": "GET Customer By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/customers/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "customers", "1"]
+            },
+            "description": "Retrieve a single customer by ID."
+          }
+        },
+        {
+          "name": "GET Customer Invoices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/customers/1/invoices",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "customers", "1", "invoices"]
+            },
+            "description": "Retrieve all debt invoices for a specific customer."
+          }
+        },
+        {
+          "name": "POST Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"سارة أحمد\",\n  \"phone\": \"0555 67 89 01\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/customers",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "customers"]
+            },
+            "description": "Create a new customer. Required field: name."
+          }
+        },
+        {
+          "name": "PUT Update Customer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"0555 12 34 56\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/customers/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "customers", "1"]
+            },
+            "description": "Update an existing customer. Partial updates supported."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invoices",
+      "item": [
+        {
+          "name": "GET All Invoices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/invoices",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "invoices"]
+            },
+            "description": "Retrieve all invoices."
+          }
+        },
+        {
+          "name": "POST Create Invoice",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"invoiceNumber\": \"INV-001\",\n  \"date\": \"2026-06-23\",\n  \"time\": \"15:00:00\",\n  \"employee\": \"خالد الموظف\",\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"productName\": \"حليب كامل الدسم\",\n      \"quantity\": 2,\n      \"price\": 250\n    },\n    {\n      \"productId\": 5,\n      \"productName\": \"سكر أبيض 1كغ\",\n      \"quantity\": 1,\n      \"price\": 180\n    }\n  ],\n  \"total\": 680,\n  \"discount\": 0,\n  \"tax\": 0,\n  \"paymentType\": \"cash\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/invoices",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "invoices"]
+            },
+            "description": "Create a new invoice with line items. Stock is automatically decremented for items with productId."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Debts",
+      "item": [
+        {
+          "name": "GET All Debts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/debts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "debts"]
+            },
+            "description": "Retrieve all debt invoices."
+          }
+        },
+        {
+          "name": "POST Create Debt",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"invoiceNumber\": \"DEBT-002\",\n  \"date\": \"2026-06-23\",\n  \"time\": \"15:00:00\",\n  \"employee\": \"أحمد المدير\",\n  \"customer\": \"فاطمة حسن\",\n  \"customerId\": 3,\n  \"total\": 2500,\n  \"paid\": 0,\n  \"remaining\": 2500,\n  \"status\": \"unpaid\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/debts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "debts"]
+            },
+            "description": "Create a new debt invoice. Required fields: invoiceNumber, date, employee, customer, total."
+          }
+        },
+        {
+          "name": "PUT Pay Debt",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 1000\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/debts/1/pay",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "debts", "1", "pay"]
+            },
+            "description": "Record a payment against a debt invoice. Amount must be greater than 0."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "GET All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "users"]
+            },
+            "description": "Retrieve all users."
+          }
+        },
+        {
+          "name": "POST Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/users/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "users", "login"]
+            },
+            "description": "Authenticate a user by username and password."
+          }
+        },
+        {
+          "name": "POST Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"مريم البائع\",\n  \"username\": \"maryam\",\n  \"password\": \"pass123\",\n  \"role\": \"employee\",\n  \"status\": \"active\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "users"]
+            },
+            "description": "Create a new user. Required fields: name, username, password."
+          }
+        },
+        {
+          "name": "PUT Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"0555 00 00 00\",\n  \"role\": \"manager\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/users/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "users", "1"]
+            },
+            "description": "Update an existing user. Partial updates supported."
+          }
+        },
+        {
+          "name": "DELETE User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/users/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "users", "1"]
+            },
+            "description": "Delete a user by ID."
+          }
+        },
+        {
+          "name": "POST Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"newPassword\": \"newadmin123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/users/change-password",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "users", "change-password"]
+            },
+            "description": "Change a user's password."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "GET Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/dashboard",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "dashboard"]
+            },
+            "description": "Retrieve dashboard statistics including today's sales, total invoices, profit, debts, and counts."
+          }
+        },
+        {
+          "name": "GET Low Stock Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/dashboard/low-stock?threshold=10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "dashboard", "low-stock"],
+              "query": [
+                { "key": "threshold", "value": "10", "description": "Maximum stock threshold (default: 10)" }
+              ]
+            },
+            "description": "Retrieve products with stock below the threshold."
+          }
+        },
+        {
+          "name": "GET Recent Invoices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/dashboard/recent-invoices?limit=5",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "dashboard", "recent-invoices"],
+              "query": [
+                { "key": "limit", "value": "5", "description": "Number of recent invoices (default: 5)" }
+              ]
+            },
+            "description": "Retrieve the most recent invoices."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Settings",
+      "item": [
+        {
+          "name": "GET All Settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/settings",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "settings"]
+            },
+            "description": "Retrieve all application settings as a key-value object."
+          }
+        },
+        {
+          "name": "PUT Update Settings",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"storeName\": \"سوبر ماركت السلام\",\n  \"receiptFooter\": \"شكراً لزيارتكم\",\n  \"taxRate\": \"19\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/settings",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["api", "settings"]
+            },
+            "description": "Update one or more settings. Returns the full settings object after update."
+          }
+        }
+      ]
+    }
+  ]
+}
